@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=title%></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/product.css">
+
+     <!-- Custom fonts for this template-->
+    <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+</head>
+
+<body>
+     <%-include('./layouts/adminNav')%>
+        <div class="d-flex">
+            <!-- Sidebar -->
+            <%-include('./layouts/adminSidebar')%>
+
+                <!-- Main Content -->
+                <div class="content">
+                    <div class="container form-container">
+                        <h2 class="form-title">Add New Product</h2>
+                        <form action="/create/product" method="post">
+                            <!-- Basic Information Section -->
+                            <h4 class="section-title">Basic Information</h4>
+                            <div class="mb-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label required-field">Product Name</label>
+                                        <input type="text" class="form-control" id="name" name="name" required
+                                            placeholder="Enter product name">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Pricing & Category Section -->
+                            <h4 class="section-title">Pricing & Category</h4>
+                            <div class="mb-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="price" class="form-label required-field">Price</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i
+                                                    class="fa-solid fa-dollar-sign"></i></span>
+                                            <input type="number" class="form-control price-input" id="price"
+                                                name="price" required placeholder="0.00" min="0" step="0.01">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="userSelect" class="form-label">Select
+                                            Category</label>
+                                        <select class="form-select" id="userSelect" name="category_id">
+                                            <% category.forEach((Item, index)=> { %>
+                                                <option value="<%= Item._id %>">
+                                                    <%=Item.category_name %>
+                                                </option>
+                                                <% }); %>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Variants Section -->
+                            <h4 class="section-title">Product Variants</h4>
+                            <div class="mb-4">
+                                <div class="size-color-container">
+                                    <div class="option-container">
+                                        <label class="form-label required-field">Available Sizes</label>
+                                        <div class="d-flex flex-wrap gap-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="size" id="sizeXS"
+                                                    value="XS">
+                                                <label class="form-check-label" for="sizeXS">XS</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="size" id="sizeS"
+                                                    value="S">
+                                                <label class="form-check-label" for="sizeS">S</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="size" id="sizeM"
+                                                    value="M">
+                                                <label class="form-check-label" for="sizeM">M</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="size" id="sizeL"
+                                                    value="L">
+                                                <label class="form-check-label" for="sizeL">L</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="size" id="sizeXL"
+                                                    value="XL">
+                                                <label class="form-check-label" for="sizeXL">XL</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="size" id="sizeXXL"
+                                                    value="XXL">
+                                                <label class="form-check-label" for="sizeXXL">XXL</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="option-container">
+                                        <label class="form-label required-field">Available Colors</label>
+                                        <div class="d-flex flex-wrap gap-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="color"
+                                                    id="colorBlack" value="Black" >
+                                                <label class="form-check-label d-flex align-items-center"
+                                                    for="colorBlack">
+                                                    <span class="color-dot me-2" style="background-color: #000;"></span>
+                                                    Black
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="color"
+                                                    id="colorWhite" value="White">
+                                                <label class="form-check-label d-flex align-items-center"
+                                                    for="colorWhite">
+                                                    <span class="color-dot me-2"
+                                                        style="background-color: #fff; border: 1px solid #ddd;"></span>
+                                                    White
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="color"
+                                                    id="colorBlue" value="Blue">
+                                                <label class="form-check-label d-flex align-items-center"
+                                                    for="colorBlue">
+                                                    <span class="color-dot me-2"
+                                                        style="background-color: #007bff;"></span> Blue
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="color"
+                                                    id="colorRed" value="Red">
+                                                <label class="form-check-label d-flex align-items-center"
+                                                    for="colorRed">
+                                                    <span class="color-dot me-2"
+                                                        style="background-color: #dc3545;"></span> Red
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="color"
+                                                    id="colorGreen" value="Green">
+                                                <label class="form-check-label d-flex align-items-center"
+                                                    for="colorGreen">
+                                                    <span class="color-dot me-2"
+                                                        style="background-color: #28a745;"></span> Green
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="color"
+                                                    id="colorPurple" value="Purple">
+                                                <label class="form-check-label d-flex align-items-center"
+                                                    for="colorPurple">
+                                                    <span class="color-dot me-2"
+                                                        style="background-color: #6f42c1;"></span> Purple
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <i class="fa-solid fa-plus-circle me-2"></i>Submit Product
+                            </button>
+                        </form>
+                    </div>
+                </div>
+        </div>
+        <!-- Bootstrap JS Bundle with Popper -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+          <!-- Bootstrap core JavaScript-->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/JS/sb-admin-2.min.js"></script>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+}
+.register-container {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.register-header {
+  background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+.register-form {
+  padding: 30px;
+}
+.form-control:focus {
+  border-color: #4b6cb7;
+  box-shadow: 0 0 0 0.25rem rgba(75, 108, 183, 0.25);
+}
+.btn-register {
+  background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+  border: none;
+  padding: 12px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.btn-register:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.input-icon {
+  position: relative;
+}
+.input-icon i {
+  position: absolute;
+  left: 15px;
+  top: 12px;
+  color: #6c757d;
+}
+.input-icon input {
+  padding-left: 40px;
+}
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  cursor: pointer;
+  color: #6c757d;
+}
